@@ -1,0 +1,1 @@
+*This page will include information about the sensors and hardware used, along with their datasheet and how to interact with them*
