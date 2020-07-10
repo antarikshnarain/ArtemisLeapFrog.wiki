@@ -23,6 +23,10 @@ sudo apt update && sudo apt install curl gnupg2 lsb-release
 curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
 sudo sh -c 'echo "deb [arch=amd64] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list'
 ```
+3a. Install ROS Dependencies
+```bash
+sudo apt-get install python3-lark
+```
 3. Install ROS packages
 *Note: The desktop/desktop-full version installs Gazebo by default.*
 ```bash
