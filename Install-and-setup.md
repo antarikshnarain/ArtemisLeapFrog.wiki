@@ -23,38 +23,40 @@ sudo apt update && sudo apt install curl gnupg2 lsb-release
 curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
 sudo sh -c 'echo "deb [arch=amd64] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list'
 ```
-3a. Install ROS Dependencies
+3. Install ROS Dependencies
 ```bash
-sudo apt-get install python3-lark
+sudo apt-get install synaptics python3-lark
 ```
-3. Install ROS packages
+4. Install ROS packages
 *Note: The desktop/desktop-full version installs Gazebo by default.*
 ```bash
 sudo apt update
 sudo apt install ros-foxy-desktop
 sudo apt install python3-argcomplete
+sudo apt install ros-foxy-gazebo-ros-pkgs
+sudo apt install python3-colcon-common-extensions
 ```
-4. Source ROS
+5. Source ROS
 ```bash
 source /opt/ros/foxy/setup.bash
 ```
-5. Uninstall ROS
+*Note: the above command can be added to .bashrc file, that way ROS is loaded by default in terminal*
+6. Uninstall ROS
 ```bash
 sudo apt remove ros-<ros_distro_name>-* && sudo apt autoremove
 ```
-*Note: the above command can be added to .bashrc file, that way ROS is loaded by default in terminal*
 
 ### Troubleshooting
-1. **E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).**
+1. **E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).** \
 Using software 'Synaptic':
 - Open Synaptic
 - Navigate to Status->Broken
 - Select all broken packages
 - Apply the changes.
 
-2. **the following packages have unmet dependencies:ros-foxy-desktop**
+2. **the following packages have unmet dependencies:ros-foxy-desktop** \
 The possible reason for this error is a lower version of ROS2 is restricting the installation. This error occurred when we tried to move from ROS2-Eloquent(Ubuntu 18.04) to ROS2-Foxy(Ubuntu 20.04).
-**The below will clean all installation and versions of ROS.**
+*The below will clean all installation and versions of ROS.*
 ```bash
 sudo apt clean
 sudo apt-get remove ros-*
