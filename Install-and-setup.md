@@ -64,3 +64,11 @@ sudo apt-get purge ros-*
 sudo apt autoremove
 ```
 
+## LaTex with VSCode
+### Setup
+```bash
+sudo apt-get install texlive texlive-base texlive-binaries texlive-fonts-recommended texlive-lang-english
+sudo apt-get install latexmk
+```
+### Extension
+1. Goto Extension manager, search for LaTex workshop and install the same.
