@@ -11,36 +11,36 @@
 ### Installation
 The below instructions are for Linux distributions (Ubuntu based), for other operating systems, please refer the official documentation
 1. Setup Locale
-```bash
-sudo locale-gen en_US en_US.UTF-8
-sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
-export LANG=en_US.UTF-8
-```
-2. Add ROS sources \
-The architecture is coded to amd64 and distro version 'focal'. Change the distro version to 'bionic' for Ubuntu (18.04)
-```bash
-sudo apt update && sudo apt install curl gnupg2 lsb-release
-curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
-sudo sh -c 'echo "deb [arch=amd64] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list'
-```
-3. Install ROS Dependencies
-```bash
-sudo apt-get install synaptics python3-lark
-```
+    ```bash
+    sudo locale-gen en_US en_US.UTF-8
+    sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+    export LANG=en_US.UTF-8
+    ```
+2. Add ROS sources
+    The architecture is coded to amd64 and distro version 'focal'. Change the distro version to 'bionic' for Ubuntu (18.04)
+    ```bash
+    sudo apt update && sudo apt install curl gnupg2 lsb-release
+    curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+    sudo sh -c 'echo "deb [arch=amd64] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list'
+    ```
+    3. Install ROS Dependencies
+    ```bash
+    sudo apt-get install synaptics python3-lark
+    ```
 4. Install ROS packages
-*Note: The desktop/desktop-full version installs Gazebo by default.*
-```bash
-sudo apt update
-sudo apt install ros-foxy-desktop
-sudo apt install python3-argcomplete
-sudo apt install ros-foxy-gazebo-ros-pkgs
-sudo apt install python3-colcon-common-extensions
-```
+    *Note: The desktop/desktop-full version installs Gazebo by default.*
+    ```bash
+    sudo apt update
+    sudo apt install ros-foxy-desktop
+    sudo apt install python3-argcomplete
+    sudo apt install ros-foxy-gazebo-ros-pkgs
+    sudo apt install python3-colcon-common-extensions
+    ```
 5. Source ROS
-```bash
-source /opt/ros/foxy/setup.bash
-```
-*Note: the above command can be added to .bashrc file, that way ROS is loaded by default in terminal*
+    ```bash
+    source /opt/ros/foxy/setup.bash
+    ```
+    *Note: the above command can be added to .bashrc file, that way ROS is loaded by default in terminal*
 6. Uninstall ROS
 ```bash
 sudo apt remove ros-<ros_distro_name>-* && sudo apt autoremove
