@@ -18,7 +18,7 @@ sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
 export LANG=en_US.UTF-8
 # Install required packages
 sudo apt update && sudo apt install curl gnupg2 lsb-release
-sudo apt-get install synaptics python3-lark
+sudo apt-get install synaptic python3-lark
 ```
 
 ### Installation - Gazebo

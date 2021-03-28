@@ -54,7 +54,6 @@
 
 1. [Docs-PX4-Dev_Setup](https://docs.px4.io/master/en/dev_setup/dev_env_linux_ubuntu.html)
 2. [Docs-PX4-Building](https://docs.px4.io/master/en/dev_setup/building_px4.html)
-3. [Docs-PX4-Mapping] (https://docs.px4.io/master/en/flight_controller/pixhawk4.html)
-4. [Docs-PX4-WithRaspberryPI] (https://ardupilot.org/dev/docs/raspberry-pi-via-mavlink.html)
-5. [Mavproxy-Communication] (https://ardupilot.org/mavproxy/docs/getting_started/index.html)
-
+3. [Docs-PX4-Mapping](https://docs.px4.io/master/en/flight_controller/pixhawk4.html)
+4. [Docs-PX4-WithRaspberryPI](https://ardupilot.org/dev/docs/raspberry-pi-via-mavlink.html)
+5. [Mavproxy-Communication](https://ardupilot.org/mavproxy/docs/getting_started/index.html)
