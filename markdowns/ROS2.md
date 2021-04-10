@@ -13,6 +13,37 @@
     - Parameters: Setting changable properties of the node.
     - Actions: Run on client-server system to reach a goal, a result and provide feedback. 
 
+### Install ROS | Noetic
+```bash
+# Setup APT
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu focal main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+# Install ROS Noetic
+sudo apt update
+sudo apt install ros-noetic-desktop
+
+sudo apt install ros-noetic-gazebo-ros-pkgs
+# Mavros package to communicate with 
+sudo apt install ros-noetic-mavros ros-noetic-mavros-extras
+```
+
+
+### Install ROS2
+```bash
+# Setup APT
+sudo apt update && sudo apt install curl gnupg2 lsb-release
+curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+sudo sh -c 'echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu focal main" > /etc/apt/sources.list.d/ros2-latest.list'
+# Install ROS2 Foxy
+sudo apt install ros-foxy-ros-base
+## Desktop version
+# sudo apt install ros-foxy-desktop
+
+sudo apt install python3-argcomplete
+sudo apt install ros-foxy-gazebo-ros-pkgs
+sudo apt install python3-colcon-common-extensions
+```
+
 ## Installation
 
 1. Set Locale

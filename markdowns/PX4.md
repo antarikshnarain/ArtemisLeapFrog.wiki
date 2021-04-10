@@ -50,6 +50,17 @@
   px4> commander land
   ```
 
+## Ground Station
+
+1. Install QGroundControl Environment
+
+    ```bash
+    git clone https://github.com/mavlink/qgroundcontrol.git --recursive
+    git submodule update
+    ```
+
+2. Install [Qt5](https://www.qt.io/download-open-source#section-2)
+
 ### References
 
 1. [Docs-PX4-Dev_Setup](https://docs.px4.io/master/en/dev_setup/dev_env_linux_ubuntu.html)
