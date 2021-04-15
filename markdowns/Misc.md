@@ -22,3 +22,10 @@
         # Terminal 3
         echo "Test2" > /dev/pts/2
         ```
+
+## Troubleshooting
+
+### Terminal
+
+1. Do not pass hex values as parameters (args) to application, *atoi* cannot translate string -> hex -> int. Instead pass integer value of hex.
+2. If you convert byte array to string, there is a data loss which can occur.

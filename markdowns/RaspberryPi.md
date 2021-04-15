@@ -54,6 +54,11 @@ touch ssh
 
 4. Install ROS on Raspberry Pi [link](https://wiki.ros.org/ROSberryPi/Installing%20ROS%20Melodic%20on%20the%20Raspberry%20Pi)
 
+5. Install packages
+```bash
+sudo apt-get install make
+```
+
 ## Setting up coding environment
 
 ### Pseudo Environment
@@ -99,6 +104,7 @@ Refer [Electronics Wing|Raspi-I2C](https://www.electronicwings.com/raspberry-pi/
 
 ```bash
 sudo apt-get install libi2c-dev
+sudo apt-get install python3-smbus
 ```
 
 1. Enable raspi-config on Ubuntu
@@ -108,6 +114,31 @@ sudo apt-get install libi2c-dev
     sudo apt-get install -fy
     sudo dpkg -i /tmp/raspi-config_20160527_all.deb
     ```
+
+## Setup UART
+1. Goto ```/boot/firmware/```
+2. Open file ```sudo nano config.txt```
+3. Update the following, at the end.
+```bash
+enable_uart=1
+dtoverlay=uart1
+dtoverlay=uart2
+dtoverlay=uart3
+dtoverlay=uart4
+```
+
+## Setup Boost
+
+1. Download Boost Libraries
+```bash
+wget https://dl.bintray.com/boostorg/release/1.75.0/source/boost_1_75_0.tar.bz2
+tar --bzip2 -xf boost_1_75_0.tar.bz2
+```
+2. Install Boost
+```bash
+sudo ./bootstrap.sh
+./b2 install
+```
 
 ## SSH without password
 1. On the host machine
