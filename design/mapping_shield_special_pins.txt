@@ -1,0 +1,31 @@
+MOS1 - GPIO 10
+MOS0 - GPIO 09
+CLK  - GPIO 11
+CE0  - GPIO 08
+CE1  - GPIO 07
+
+Modules
+- Power Input
+    - 5V GND
+- JETCATP300 - 4,17,18,27,5
+    - Rx Tx -> 
+    - digital pins 2 (pwr, ctrl)
+    - GND
+    - THR PWM
+    - Rx2 Tx2
+- Laser x2
+    - Rx TX
+    - 5V GND
+- RFD900x
+    - Rx Tx
+    - 5V GND
+- MPU6050 x2
+    - SDA SCL
+    - 3.3V GND
+- ADC x1
+    - SDA SCL
+    - 3.3V GND
+- Relay
+    - 5V GND
+    - 6 GPIO pins
+    - 4 GPIO pins

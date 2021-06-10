@@ -1,26 +1,13 @@
 # Raspberry Pi
 
-## Additional packages
-```bash
-sudo apt-get install wiringpi
-```
-
-## Compiling
-```bash
-g++ -o output files.cpp -lwiringPi
-```
-
 ## Setting up Pi
 
 ### Installation media
 
 1. Install Raspberry Imager.
-2. Download Navio Image.
-3. Flash Raspbian OS Lite.
-<!-- 4. Flash Navio Image. -->
-4. Flash Ubuntu Server 20.04.2
-5. Mount SD card on your desktop and create an empty file named ssh in boot partition.
-
+2. Flash Ubuntu Server 20.04.2
+3. Mount SD card on your desktop and create an empty file named ssh in boot partition.
+4. Default *Username*: ubuntu and *Password*: ubuntu
 ```bash
 touch ssh
 ```
@@ -40,7 +27,6 @@ touch ssh
 2. Using *raspi-config* rename hostname and connect to wifi
     - Hostnames:
         1. leapfrog-root : master controller
-        2. navio : pixhawk mimic controller
     - Wifi:
         - SSID: SERC Leapfrog
         - Pswd: *Refer the box* -> Hint: project hashname and timeline
@@ -52,12 +38,17 @@ touch ssh
     ssh-copy-id <username>@<hostip>
     ```
 
-4. Install ROS on Raspberry Pi [link](https://wiki.ros.org/ROSberryPi/Installing%20ROS%20Melodic%20on%20the%20Raspberry%20Pi)
-
-5. Install packages
+4. Install packages
 ```bash
 sudo apt-get install make
+sudo apt-get install wiringpi
 ```
+**Compiling**
+```bash
+g++ -o output files.cpp -lwiringPi
+```
+
+5. Refer ROS setup documentation on how to setup ROS2 on PI.
 
 ## Setting up coding environment
 
@@ -95,7 +86,7 @@ sudo apt-get install make
     ```
     4. Connect to PI
     ```bash
-    ssh pi@10.0.42.x
+    ssh ubuntu@10.0.42.x
     ```
 
 ## Setup I2C communication
@@ -105,6 +96,13 @@ Refer [Electronics Wing|Raspi-I2C](https://www.electronicwings.com/raspberry-pi/
 ```bash
 sudo apt-get install libi2c-dev
 sudo apt-get install python3-smbus
+```
+
+1. Goto ```/boot/firmware/```
+2. Open file ```sudo nano config.txt```
+3. Update the following, at the end.
+```text
+dtparam=i2c_arm=on
 ```
 
 1. Enable raspi-config on Ubuntu
@@ -125,6 +123,14 @@ dtoverlay=uart1
 dtoverlay=uart2
 dtoverlay=uart3
 dtoverlay=uart4
+```
+
+## Setup WiringPi
+
+```bash
+git clone https://github.com/WiringPi/WiringPi.git
+cd WiringPi
+sudo ./build
 ```
 
 ## Setup Boost
@@ -152,3 +158,51 @@ cat .ssh/id_rsa.pub | ssh pi@x.x.x.x 'cat >> .ssh/authorized_keys'
 ```bash
 ssh pi@x.x.x.x
 ```
+
+## Sample config file
+```text
+Appendix A - /boot/config.txt tlfong01 2020mar04
+
+# /boot/config.txt 2020feb0801  tlfong01 
+# last update 2020mar04hkt1830
+
+# *** Display ***
+disable_overscan=1
+dtoverlay=vc4-fkms-v3d
+max_framebuffers=2
+
+# *** Audio ***
+dtparam=audio=on
+
+# *** UART ***
+enable_uart=1
+
+# *** I2C ***
+# *** Changingspeed***
+# dtparam=i2c_arm=on,i2c_arm_baudrate=50000
+# dtparam=i2c_arm=on,i2c_arm_baudrate=100000
+# dtparam=i2c_arm=on,i2c_arm_baudrate=400000
+dtparam=i2c_arm=on,i2c_arm_baudrate=1000000
+
+# *** Configuring two I2 buses ***
+dtoverlay=i2c1,pins_2_3   (board pins  3,  5)
+dtoverlay=i2c3,pins_4_5   (board pins  7, 29)
+
+# dtoverlay=i2c4,pins_6_7   (board pins 31, 26)
+# dtoverlay=i2c5,pins_12_13 (board pins 32, 33)
+# dtoverlay=i2c6,pins_22_23 (board pins 15, 16)
+
+# *** SPI ***
+
+dtparam=spi=on
+dtoverlay=spi1-3cs
+
+# *** End of config.txt ***
+```
+
+## Reference
+
+1. [Add Permission to User](https://roboticsbackend.com/raspberry-pi-hardware-permissions/)
+2. [Setup ROS2 on startup](https://nxp.gitbook.io/8mmnavq/navq-developer-guide/software-support/installing-ros2-foxy/autostart-micrortps-client-via-systemd-on-navq)
+3. [Set Timezone](https://linuxize.com/post/how-to-set-or-change-timezone-on-ubuntu-20-04/)
+4. [Setup Wifi](https://linuxconfig.org/ubuntu-20-04-connect-to-wifi-from-command-line)

@@ -150,9 +150,13 @@ workspace_folder/
 ## Uninstall ROS2
 
 ## Tips
-
+1. Call service
+```bash
+ros2 service call /actuators/parameters actuators/srv/ActuatorJCP300Params "{ctrl_sig: false, pwr_sig: true}"
+```
 
 ## References
 
 1. [ROS-Interfaces](https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html)
 2. [ROS-Parameters](https://docs.ros.org/en/foxy/Tutorials/Using-Parameters-In-A-Class-CPP.html#cppparamnode)
+3. [ROS-CallService](https://roboticsbackend.com/ros2-service-cmd-line-tool-debug-ros2-services/)
